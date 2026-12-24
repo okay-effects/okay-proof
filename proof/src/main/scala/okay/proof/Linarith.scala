@@ -140,6 +140,9 @@ object Linarith:
   private def contradiction(r: Row): Boolean =
     r.form.isConst && { val c = r.form.const.signum; c < 0 || (r.strict && c <= 0) }
 
+  /** rows one elimination may make, in `limit`s: equal ones among them are dropped only after */
+  private val Made = 8L
+
   private def eliminate(start: Vector[Row], integers: Boolean, leaves: mutable.ArrayBuffer[Leaf], limit: Int)
       : Option[Row] =
     var rows = start.map(tighten(_, integers, leaves)).distinctBy(r => (r.form, r.strict))
@@ -153,6 +156,8 @@ object Linarith:
       val x = atoms.minBy(a => rows.count(sign(_, a) > 0).toLong * rows.count(sign(_, a) < 0))
       val (pos, rest) = rows.partition(sign(_, x) > 0)
       val (neg, keep) = rest.partition(sign(_, x) < 0)
+      // counted before they are made: products of a few premises can ask for millions of rows
+      if keep.length + pos.length.toLong * neg.length > Made * limit then return None
       val made = for p <- pos; n <- neg yield
         val a = p.form.coeffs(x)
         val b = n.form.coeffs(x).negate

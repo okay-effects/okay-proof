@@ -48,6 +48,23 @@ class NonlinearSuite extends munit.FunSuite:
     assertEquals(Certificate.check(Certificate.of(t), Kernel(Theory.empty)).map(_.concl), Right(t.concl))
   }
 
+  test("many products: answered in bounded memory, not by millions of rows") {
+    val facts = List(
+      Eq(mul(x, y), I(182)),
+      Eq(y, add(x, I(1))),
+      Le(I(1), x),
+      Le(I(1), y),
+      Eq(add(mul(x, x), x), I(182)),
+      Lt(x, I(14)),
+      Lt(I(0), x)
+    )
+    val t0 = System.nanoTime()
+    Linarith.decide(k, Lt(I(1), I(0)), facts).fold(fail(_), t => assertEquals(t, None))
+    Linarith.decide(k, Eq(x, I(12)), facts).fold(fail(_), t => assertEquals(t, None))
+    assert((System.nanoTime() - t0) / 1e9 < 3, s"${(System.nanoTime() - t0) / 1e9} s")
+    proves(Eq(x, I(13)), Eq(add(mul(x, x), x), I(182)), Le(I(1), x))
+  }
+
   test("what does not follow is not proved") {
     assertEquals(Linarith.decide(k, Le(I(0), mul(x, y)), Nil), Right(None))
     assertEquals(Linarith.decide(k, Le(I(0), mul(x, y)), List(Le(I(0), x))), Right(None))
