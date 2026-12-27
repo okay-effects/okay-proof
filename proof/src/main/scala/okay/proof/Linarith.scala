@@ -252,4 +252,4 @@ object Linarith:
   def decide(k: Kernel, goal: Formula, facts: List[Formula], theorems: List[Thm] = Nil): Either[String, Option[Thm]] =
     prove[Infer](goal, facts, theorems) match
       case None => Right(None)
-      case Some(p) => run(Infer.by(k)(p)).map(Some(_))
+      case Some(p) => runIsolated(Infer.by(k)(p)).map(Some(_))

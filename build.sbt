@@ -21,9 +21,9 @@ ThisBuild / resolvers += "okay-datalog" at "https://okay-effects.github.io/okay-
 
 ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature", "-Wunused:imports")
 
-/** THE PROVER: the kernel, its effect, search, certificates — on the JVM and in the browser (Scala.js), on okay-scala's
- * effects */
-lazy val proof = crossProject(JVMPlatform, JSPlatform).crossType(CrossType.Pure).in(file("proof"))
+/** THE PROVER: the kernel, its effect, search, certificates — on the JVM, in the browser (Scala.js) and in a program
+ * of Scala Native, on okay-scala's effects */
+lazy val proof = crossProject(JVMPlatform, JSPlatform, NativePlatform).crossType(CrossType.Pure).in(file("proof"))
   .settings(
     name := "okay-proof",
     libraryDependencies ++= Seq(
@@ -63,5 +63,5 @@ lazy val policy = crossProject(JVMPlatform, JSPlatform).crossType(CrossType.Pure
     libraryDependencies ++= Seq("io.github.okay-effects" %%% "okay-datalog" % "0.1.0",
       "org.scalameta" %%% "munit" % "1.2.3" % Test))
 
-lazy val root = (project in file(".")).aggregate(proof.jvm, proof.js, policy.jvm, policy.js)
+lazy val root = (project in file(".")).aggregate(proof.jvm, proof.js, proof.native, policy.jvm, policy.js)
   .settings(publish / skip := true)

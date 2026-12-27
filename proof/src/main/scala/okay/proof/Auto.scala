@@ -172,6 +172,6 @@ object Auto:
    * refused step `Left` */
   def prove(kernel: Kernel, facts: List[Formula], goal: Formula, depth: Int = 32): Either[String, Option[Thm]] =
     val search = Auto(kernel.theory, facts, depth)
-    run(Infer.checking(kernel)(Choose.first(search.prove[Infer + Choose](goal)))) match
+    runIsolated(Infer.checking(kernel)(Choose.first(search.prove[Infer + Choose](goal)))) match
       case Right(Some(t)) if !kernel.owns(t) => Left(s"a theorem of another kernel: ${t.concl}")
       case other => other

@@ -50,6 +50,17 @@ class LemmasSuite extends munit.FunSuite:
     assert(lemmas.leTrans(Sort.Dec) eq lemmas.leTrans(Sort.Dec))
   }
 
+  test("lemmas and decisions asked for by a running program: each proof a run of its own") {
+    import okay.scala3.*
+    val x = V("x", Sort.Int)
+    val goal = Le(x, Ap(Fns.add, List(x, I(1))))
+    val (lemma, decided, searched) = run(pure[Unit, Pure](()).map(_ =>
+      (Lemmas(k).leRefl(Sort.Int), Linarith.decide(k, goal, Nil), Auto.prove(k, Nil, goal))))
+    assert(k.owns(lemma))
+    assertEquals(decided.map(_.map(_.concl)), Right(Some(goal)))
+    assertEquals(searched.map(_.map(_.concl)), Right(Some(goal)))
+  }
+
   test("a lemma of another kernel is refused as a premise here") {
     val other = Lemmas(Kernel(Theory.empty))
     assert(k.derive(AllE(other.leRefl(Sort.Int), I(1))).isLeft)

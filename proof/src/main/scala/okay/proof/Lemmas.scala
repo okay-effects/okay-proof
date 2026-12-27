@@ -16,9 +16,10 @@ import Term.*
 final class Lemmas(val kernel: Kernel):
   private val kept = mutable.Map.empty[(String, Any), Thm]
 
+  // a closed program checked to its end, on purpose: who asks may be a running program itself
   private def keep(name: String, key: Any)(proof: => Thm ! Infer): Thm =
     kept.getOrElseUpdate((name, key),
-      run(Infer.by(kernel)(proof)).fold(e => throw IllegalStateException(s"$name: $e"), identity))
+      runIsolated(Infer.by(kernel)(proof)).fold(e => throw IllegalStateException(s"$name: $e"), identity))
 
   private def vars(s: Sort, names: String*): List[V] = names.toList.map(V(_, s))
 
