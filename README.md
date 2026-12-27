@@ -62,11 +62,11 @@ libraryDependencies += "io.github.okay-effects" %%% "okay-proof" % "0.1.0"    //
 libraryDependencies += "io.github.okay-effects" %%% "okay-policy" % "0.1.0"   // the policy language (specs/policy.md)
 ```
 
-For the JVM and Scala.js (`%%%`), Scala 3.3 on.
+For the JVM, Scala.js and Scala Native (`%%%`; okay-policy: the JVM and Scala.js), Scala 3.3 on.
 
 ## Build
 
-Scala 3.3 LTS, sbt; the JVM and the browser (Scala.js); depends on okay-scala's release
+Scala 3.3 LTS, sbt; the JVM, the browser (Scala.js) and Scala Native; depends on okay-scala's release
 (`io.github.okay-effects::okay-scala:0.1.1`, from its Maven repository on GitHub Pages — `build.sbt` has the resolver).
 
 ```text

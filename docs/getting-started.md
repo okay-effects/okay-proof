@@ -2,7 +2,7 @@
 
 ## Get it
 
-okay-proof is built with sbt on Scala 3.3 (LTS), for the JVM and for the browser (Scala.js); it depends on
+okay-proof is built with sbt on Scala 3.3 (LTS), for the JVM, the browser (Scala.js) and Scala Native; it depends on
 okay-scala's release, from okay-scala's Maven repository on GitHub Pages:
 
 ```text
